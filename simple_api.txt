@@ -1,0 +1,20 @@
+# fly_month_plan API接口文档
+
+## 用户相关接口
+GET /fly_month_plan/api/user/info 获取当前用户信息 无参数
+
+## 月计划相关接口
+GET /fly_month_plan/api/months 获取月计划列表 month_id(可选):指定月份
+POST /fly_month_plan/api/months 创建月计划 month_id:月份描述 description:月计划描述 completion_record:完成记录
+PUT /fly_month_plan/api/months/{month_id} 更新月计划 description:月计划描述 completion_record:完成记录
+DELETE /fly_month_plan/api/months/{month_id} 删除月计划 无参数
+
+## 周计划相关接口
+GET /fly_month_plan/api/weeks 获取周计划列表 month_id(可选):指定月份 week_id(可选):指定周计划
+POST /fly_month_plan/api/weeks 创建周计划 month_id:所属月份 description:周计划描述 checklist:任务清单数组 completed:是否完成
+PUT /fly_month_plan/api/weeks/{week_id} 更新周计划 description:周计划描述 checklist:任务清单数组 completed:是否完成
+DELETE /fly_month_plan/api/weeks/{week_id} 删除周计划 无参数
+
+## 认证要求
+所有API接口都需要在请求头中包含: Authorization: Bearer {token}
+token通过fly_user_center获取

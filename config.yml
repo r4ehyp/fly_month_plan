@@ -1,0 +1,23 @@
+# fly_month_plan 配置文件
+
+# 服务器配置
+server:
+  host: 127.0.0.1
+  port: 5000
+  debug: true
+
+# fly_user_center 配置
+fly_user_center:
+  domain: "http://localhost:5001"  # fly_user_center服务地址
+  api_base: "/fly_user_center/api/third_party"
+
+# 数据存储配置
+data:
+  directory: "data"  # 用户数据存储目录
+  auto_save: true   # 是否自动保存到磁盘
+
+# 应用配置
+app:
+  name: "月周计划管理系统"
+  version: "1.0.0"
+  base_url: "/fly_month_plan"

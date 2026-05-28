@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>月周计划管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@4.3.0/dist/css/coreui.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+        }
+        .feature-card {
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- 页头 -->
+    <header class="header header-sticky mb-4">
+        <div class="container-fluid">
+            <button class="header-toggler px-md-0 me-md-3" type="button" onclick="coreui.Sidebar.getInstance(document.querySelector('#sidebar')).toggle()">
+                <svg class="icon icon-lg"><use xlink:href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/sprites/free.svg#cil-menu"></use></svg>
+            </button>
+            <a class="header-brand d-md-none" href="#">
+                <svg width="118" height="46" alt="CoreUI Logo">
+                    <use xlink:href="assets/brand/coreui.svg#full"></use>
+                </svg>
+            </a>
+            <ul class="header-nav ms-3">
+                <li class="nav-item">
+                    <span class="nav-link" id="username">游客</span>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <div class="body flex-grow-1 px-3">
+        <div class="container-lg">
+            <!-- 英雄区域 -->
+            <div class="hero-section text-center rounded-3 mb-5">
+                <div class="container">
+                    <h1 class="display-4 fw-bold">月周计划管理系统</h1>
+                    <p class="lead mb-4">高效管理您的月计划和周计划，让目标更清晰，执行更有力</p>
+                    <div id="login-panel">
+                        <button class="btn btn-light btn-lg px-4 me-3" onclick="FastLogin.showLogin()">登录系统</button>
+                    </div>
+                    <div id="user-panel" style="display: none;">
+                        <a href="/fly_month_plan" class="btn btn-light btn-lg px-4">进入系统</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 功能介绍 -->
+            <div class="row mb-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <svg class="icon icon-xl text-primary">
+                                    <use xlink:href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/sprites/free.svg#cil-calendar"></use>
+                                </svg>
+                            </div>
+                            <h5 class="card-title">月计划管理</h5>
+                            <p class="card-text">制定清晰的月度目标，记录完成情况，追踪长期进展</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <svg class="icon icon-xl text-success">
+                                    <use xlink:href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/sprites/free.svg#cil-check-circle"></use>
+                                </svg>
+                            </div>
+                            <h5 class="card-title">周计划管理</h5>
+                            <p class="card-text">细化每周任务，使用清单管理，确保每周目标达成</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <svg class="icon icon-xl text-info">
+                                    <use xlink:href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/sprites/free.svg#cil-user"></use>
+                                </svg>
+                            </div>
+                            <h5 class="card-title">用户认证</h5>
+                            <p class="card-text">集成用户中心服务，安全登录，个人数据独立存储</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 使用说明 -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">使用指南</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>快速开始</h6>
+                                    <ol>
+                                        <li>点击上方"登录系统"按钮</li>
+                                        <li>使用您的账户登录</li>
+                                        <li>点击"进入系统"开始使用</li>
+                                    </ol>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>功能特色</h6>
+                                    <ul>
+                                        <li>简洁直观的界面设计</li>
+                                        <li>实时数据同步</li>
+                                        <li>个人数据独立存储</li>
+                                        <li>支持多设备访问</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer mt-auto py-3 bg-light">
+        <div class="container text-center">
+            <span class="text-muted">月周计划管理系统 &copy; 2024</span>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@4.3.0/dist/js/coreui.bundle.min.js"></script>
+    <script>
+        // 初始化用户中心集成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 动态加载用户中心脚本
+            const script = document.createElement('script');
+            script.src = 'http://localhost:5001/fly_user_center/static/js/third_party/fast_login_lib.js';
+            script.onload = function() {
+                initUserCenter();
+            };
+            document.head.appendChild(script);
+        });
+
+        function initUserCenter() {
+            // 初始化用户中心
+            FastLogin.init({
+                position: 'right',
+                fly_user_center_url: 'http://localhost:5001'
+            });
+
+            // 监听登录事件
+            FastLogin.onLogin(function(userInfo, token) {
+                console.log('用户登录成功:', userInfo);
+                document.getElementById('username').textContent = userInfo.username;
+                document.getElementById('login-panel').style.display = 'none';
+                document.getElementById('user-panel').style.display = 'block';
+                
+                // 登录成功后自动跳转到计划管理页面
+                setTimeout(() => {
+                    window.location.href = '/fly_month_plan';
+                }, 1000);
+            });
+
+            // 监听登出事件
+            FastLogin.onLogout(function() {
+                console.log('用户已登出');
+                document.getElementById('username').textContent = '游客';
+                document.getElementById('login-panel').style.display = 'block';
+                document.getElementById('user-panel').style.display = 'none';
+            });
+
+            // 检查当前登录状态
+            if (FastLogin.getUser()) {
+                const userInfo = FastLogin.getUser();
+                document.getElementById('username').textContent = userInfo.username;
+                document.getElementById('login-panel').style.display = 'none';
+                document.getElementById('user-panel').style.display = 'block';
+                
+                // 如果已登录，直接跳转到计划管理页面
+                setTimeout(() => {
+                    window.location.href = '/fly_month_plan';
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

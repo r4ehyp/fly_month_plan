@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计划管理 - 月周计划管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@4.3.0/dist/css/coreui.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar-brand {
+            color: white !important;
+            text-decoration: none;
+        }
+        .content-wrapper {
+            min-height: calc(100vh - 120px);
+        }
+        .month-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .week-card {
+            transition: all 0.3s ease;
+        }
+        .week-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .checklist-item input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .completed-task {
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+        .current-month {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <div class="sidebar sidebar-dark sidebar-fixed" id="sidebar">
+        <div class="sidebar-brand d-none d-md-flex">
+            <svg class="sidebar-brand-full" width="118" height="46" alt="CoreUI Logo">
+                <use xlink:href="assets/brand/coreui.svg#full"></use>
+            </svg>
+            <span>月周计划管理</span>
+        </div>
+        <ul class="sidebar-nav" data-coreui="navigation" data-simplebar="">
+            <li class="nav-item">
+                <a class="nav-link active" href="/fly_month_plan">
+                    <svg class="nav-icon">
+                        <use xlink:href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/sprites/free.svg#cil-calendar"></use>
+                    </svg>
+                    计划管理
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/">
+                    <svg class="nav-icon">
+                        <use xlink:href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/sprites/free.svg#cil-home"></use>
+                    </svg>
+                    返回首页
+                </a>
+            </li>
+        </ul>
+        <button class="sidebar-toggler" type="button" data-coreui-toggle="unfoldable"></button>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="wrapper d-flex flex-column min-vh-100 bg-light">
+        <!-- 页头 -->
+        <header class="header header-sticky mb-4">
+            <div class="container-fluid">
+                <button class="header-toggler px-md-0 me-md-3" type="button" onclick="coreui.Sidebar.getInstance(document.querySelector('#sidebar')).toggle()">
+                    <svg class="icon icon-lg"><use xlink:href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/sprites/free.svg#cil-menu"></use></svg>
+                </button>
+                <ul class="header-nav ms-3">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-coreui-toggle="dropdown" aria-expanded="false">
+                            <span id="username">用户</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="logout()">退出登录</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- 内容区域 -->
+        <div class="body flex-grow-1 px-3">
+            <div class="container-lg">
+                <!-- 当前月份显示 -->
+                <div class="current-month">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="mb-0" id="currentMonthDisplay">2024年1月</h2>
+                        <div>
+                            <button class="btn btn-light btn-sm me-2" onclick="changeMonth(-1)">上个月</button>
+                            <button class="btn btn-light btn-sm" onclick="changeMonth(1)">下个月</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 月计划区域 -->
+                <div class="month-section">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>月计划描述</h5>
+                            <textarea class="form-control" id="monthDescription" rows="4" placeholder="请输入本月计划描述..."></textarea>
+                            <button class="btn btn-primary mt-2" onclick="saveMonthDescription()">保存月计划</button>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>月计划完成记录</h5>
+                            <textarea class="form-control" id="monthCompletion" rows="4" placeholder="记录本月计划完成情况..."></textarea>
+                            <button class="btn btn-success mt-2" onclick="saveMonthCompletion()">保存完成记录</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 周计划区域 -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">周计划管理</h5>
+                        <button class="btn btn-primary btn-sm" onclick="addWeekPlan()">添加周计划</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="weekPlansContainer">
+                            <!-- 周计划将在这里动态加载 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer mt-auto py-3 bg-light">
+            <div class="container text-center">
+                <span class="text-muted">月周计划管理系统 &copy; 2024</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 添加周计划模态框 -->
+    <div class="modal fade" id="addWeekModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">添加周计划</h5>
+                    <button type="button" class="btn-close" data-coreui-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">周计划描述</label>
+                        <textarea class="form-control" id="weekDescription" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">任务清单</label>
+                        <div id="checklistContainer">
+                            <div class="input-group mb-2">
+                                <input type="text" class="form-control checklist-item-input" placeholder="任务内容">
+                                <button class="btn btn-outline-danger" type="button" onclick="removeChecklistItem(this)">删除</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary btn-sm" onclick="addChecklistItem()">添加任务</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-coreui-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveWeekPlan()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@4.3.0/dist/js/coreui.bundle.min.js"></script>
+    <script src="plan.js"></script>
+</body>
+</html>
